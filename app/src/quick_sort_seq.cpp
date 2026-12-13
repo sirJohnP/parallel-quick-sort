@@ -1,26 +1,24 @@
 #include "quick_sort_seq.h"
 
-#include <limits>
-
 void quick_sort_seq(std::vector<int>& a) {
     quick_sort_seq(a, 0, a.size());
 }
 
 static int partition(std::vector<int>& a, int l, int r, int pivot) {
-    while (l < r) {
-        while (l < r && a[l] < pivot) {
-            ++l;
+    int i = l, j = r - 1;
+    while (i <= j) {
+        while (i <= j && a[i] < pivot) {
+            i++;
         }
-        while (l < r && a[r - 1] >= pivot) {
-            --r;
+        while (i <= j && a[j] > pivot) {
+            j--;
         }
-        if (l < r) {
-            --r;
-            std::swap(a[l], a[r]);
-            ++l;
+        if (i >= j) {
+            break;
         }
+        std::swap(a[i++], a[j--]);
     }
-    return l;
+    return i;
 }
 
 void quick_sort_seq(std::vector<int>& a, int l, int r) {
@@ -28,12 +26,10 @@ void quick_sort_seq(std::vector<int>& a, int l, int r) {
         return;
     }
 
-    int pivot = a[(r + l) / 2];
+    int pivot = get_pivot(a, l, r);
 
-    int equal_begin = partition(a, l, r, pivot);
-    int greater_begin = pivot == std::numeric_limits<int>::max()
-        ? r
-        : partition(a, equal_begin, r, pivot + 1);
-    quick_sort_seq(a, l, equal_begin);
-    quick_sort_seq(a, greater_begin, r);
+    int q = partition(a, l, r, pivot);
+
+    quick_sort_seq(a, l, q);
+    quick_sort_seq(a, q, r);
 }

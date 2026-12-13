@@ -2,8 +2,6 @@
 #include "quick_sort_seq.h"
 #include "primitives.h"
 
-#include <parlay/parallel.h>
-
 BlockInfo count_block_info(std::vector<int>&a, int l, int r, int pivot) {
     BlockInfo info;
     for (int i = l; i < r; ++i) {
@@ -76,7 +74,8 @@ void quick_sort_par(std::vector<int>& a, std::vector<BlockInfo>& tmp, std::vecto
         return;
     }
 
-    int pivot = a[(r + l) / 2];
+    int pivot = get_pivot(a, l, r);
+
     BlockInfo totals = partition_blocks(a, tmp, buff, l, r, pivot);
 
     parlay::par_do(

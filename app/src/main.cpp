@@ -4,13 +4,14 @@
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
-#include <string_view>
 #include <vector>
+
+std::mt19937 gen{67};
 
 int main(int argc, char* argv[]) {
     std::vector<int> a(100'000'000);
     for (int& value : a) {
-        value = std::rand();
+        value = gen();
     }
 
     auto start = std::chrono::steady_clock::now();
