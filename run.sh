@@ -41,3 +41,6 @@ LC_ALL=C awk '
         
     }
 ' "$results_dir/seq" "$results_dir/blocks" >> README.md
+
+echo ""
+tail -n 11 README.md

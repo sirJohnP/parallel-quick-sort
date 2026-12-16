@@ -2,6 +2,7 @@ add_executable(quick_sort
     src/main.cpp
     src/quick_sort_par.cpp
     src/quick_sort_seq.cpp
+    src/primitives.cpp
 )
 
 target_compile_features(quick_sort PRIVATE cxx_std_17)
@@ -13,6 +14,7 @@ if(BUILD_TESTING)
         tests/sort_tests.cpp
         src/quick_sort_par.cpp
         src/quick_sort_seq.cpp
+        src/primitives.cpp
     )
     target_compile_features(sort_tests PRIVATE cxx_std_17)
     target_include_directories(sort_tests PRIVATE include)
